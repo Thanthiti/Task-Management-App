@@ -1,0 +1,65 @@
+.task {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 คอลัมน์ */
+  gap: 16px;
+  width: 90%;
+  margin: 2rem auto;
+  padding: 1.2rem 2rem;
+  border: solid 1px rgba(255, 255, 255, 0.18);
+  
+}
+
+.taskCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+  height: 80%;
+  border-left: 10px solid transparent; 
+}
+
+.taskCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+
+/* สวยด้วยสี background + border */
+.pending {
+  background-color: #f0f0f0; 
+  border-left-color: #888;   
+}
+
+.inprogress {
+  background-color: #fff7e6; 
+  border-left-color: #f5a623; 
+}
+
+.done {
+  background-color: #e6f7e6; 
+  border-left-color: #28a745; 
+}
+
+.overdue{
+  background-color: #ffe6e6; 
+  border-left-color: #dc3545;
+}
+
+.taskCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.taskCard:hover .delete {
+  opacity: 1;
+}

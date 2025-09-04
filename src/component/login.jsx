@@ -54,7 +54,7 @@ export default function Form({ BASE_URL }) {
             type="button"
             onClick={() => {
               setIsLogin(true);
-              resetForm(); 
+              resetForm();
             }}
           >
             Login
@@ -63,7 +63,7 @@ export default function Form({ BASE_URL }) {
             type="button"
             onClick={() => {
               setIsLogin(false);
-              resetForm(); 
+              resetForm();
             }}
           >
             Register
