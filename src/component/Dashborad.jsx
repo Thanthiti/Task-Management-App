@@ -1,11 +1,14 @@
 import AddTask from "./AddTask.jsx" 
 import Task from "./Task.jsx"
+import TaskModel from "./TaskModel.jsx"
 import style from "../css/Dashboard.module.css"
+
 import { useEffect , useState } from "react";
 
 export default function Dashborad({BASE_URL}) {
 
     const [tasks, setTask] = useState([]);
+    const [selectedTask, setSelectedTask] = useState(null);
 
     const fetchTask = async () => {
       try {
@@ -31,6 +34,51 @@ export default function Dashborad({BASE_URL}) {
       }
     };
 
+    const fetchDetail = async(id) =>{
+      try {
+        const token = localStorage.getItem("token");
+        const response = await fetch(`${BASE_URL}/task/${id}`, {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        if (!response.ok) throw new Error("Network response was not ok");
+        const res = await response;
+        const data = await res.json();
+        setSelectedTask(data);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    const handleTaskClick = async (id) => {
+       console.log("Clicked Task ID:", id);
+      const detail = await fetchDetail(id);
+      if (detail) setSelectedTask(detail);
+    };
+
+
+    const handleCloseModal = () => {
+      setSelectedTask(null);
+    };
+
+    const handleDeleteTask = async (id) => {
+      try {
+        const token = localStorage.getItem("token");
+        await fetch(`${BASE_URL}/task/${id}`, {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        setTask((prev) => prev.filter((t) => t.id !== id));
+        handleCloseModal();
+      } catch (error) {
+        console.error("Delete failed:", error);
+      }
+    };
+
+
     useEffect(() => {
       fetchTask();
     }, []);
@@ -44,8 +92,17 @@ export default function Dashborad({BASE_URL}) {
           <AddTask BASE_URL={BASE_URL} onTaskAdded={handleTaskadded} />
         </div>
         <div className={style.formTakWrapper}>
-          <Task task={tasks} />
+          <Task task={tasks}  onTaskClick={handleTaskClick}/>
         </div>
+
+      {selectedTask && (
+        <TaskModel
+        task={selectedTask}
+        onClose={handleCloseModal}
+        onDelete={handleDeleteTask}
+        />
+      )}
+
       </div>
     );
 }
