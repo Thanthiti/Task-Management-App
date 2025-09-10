@@ -6,6 +6,11 @@ import Dashboard from "./component/Dashborad";
 function App() {
   const BASE_URL = "http://localhost:8080";
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    window.location.href = "/"; 
+  };
+
   return (
     <div className={style.container}>
   <nav className={style.header}>
@@ -17,7 +22,7 @@ function App() {
       <li><a href="#">Home</a></li>
       <li><a href="#">About</a></li>
       <li><a href="#">Todo</a></li>
-      <li className={style.logout}><a href="#">Logout</a></li>
+      <li className={style.logout}><a href="#" onClick={handleLogout}>Logout</a></li>
     </ul>
   </nav>
 

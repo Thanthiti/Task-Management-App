@@ -1,45 +1,135 @@
+/* Overlay ด้านหลัง */
 .overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.5);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  animation: fadeIn 0.3s ease;
 }
 
+/* Modal container */
 .modal {
-  background: white;
-  padding: 2rem;
-  border-radius: 12px;
-  max-width: 400px;
-  width: 100%;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  background: #fff;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: slideDown 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
+/* Fields inside modal */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.field input,
+.field textarea,
+.field select {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-family: inherit;
+}
+
+/* Buttons container */
 .actions {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 0.5rem;
   margin-top: 1rem;
 }
 
+/* Common button style */
 button {
   padding: 0.5rem 1rem;
   border: none;
   cursor: pointer;
-}
-
-.close {
-  background: #666;
-  color: white;
+  font-weight: 600;
   border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
+/* Save button */
+.save {
+  background: #667eea;
+  color: #fff;
+}
+.save:hover {
+  background: #5a67d8;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* Delete button */
 .delete {
   background: #e63946;
-  color: white;
-  border-radius: 8px;
+  color: #fff;
+}
+.delete:hover {
+  background: #d62839;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+}
+
+/* Close button */
+.close {
+  background: #777;
+  color: #fff;
+}
+.close:hover {
+  background: #555;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive for small screens */
+@media (max-width: 500px) {
+  .modal {
+    padding: 1.5rem 1rem;
+    width: 95%;
+  }
 }

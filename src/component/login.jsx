@@ -1,6 +1,6 @@
-import style from "../css/form.module.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import style from "../css/form.module.css";
 
 export default function Form({ BASE_URL }) {
   const navigate = useNavigate();
